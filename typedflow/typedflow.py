@@ -102,7 +102,6 @@ class Pipeline:
             if len(tasks) == 0:
                 return batch
             else:
-                head, *tail = tasks
                 next_batch: Batch = head.process(batch)
                 return _run(next_batch, tail)
 
