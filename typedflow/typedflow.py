@@ -105,9 +105,6 @@ class Pipeline:
                 head, *tail = tasks
                 next_batch: Batch = head.process(batch)
                 return _run(next_batch, tail)
-
-        if validate:
-            self.validate()
         for batch in self.loader.load():
             try:
                 product: Batch = _run(batch, self.pipeline)
