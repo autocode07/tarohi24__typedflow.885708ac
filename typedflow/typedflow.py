@@ -99,12 +99,7 @@ class Pipeline:
             validate: bool = True) -> None:
 
         def _run(batch: Batch, tasks: List[Task]) -> Batch:
-            if len(tasks) == 0:
-                return batch
-            else:
-                head, *tail = tasks
-                next_batch: Batch = head.process(batch)
-                return _run(next_batch, tail)
+            pass
 
         if validate:
             self.validate()
