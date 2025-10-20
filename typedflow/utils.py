@@ -39,6 +39,8 @@ def dump_to_one_file(batch: Batch[T],
             fout.write(js + '\n')
 
 
-def dump_print(batch: Batch[T]) -> None:
-    for item in batch.data:
-        print(item)
+def dump_print(batch: Batch[T]) ->None:
+    """TODO: Implement this function"""
+    data: List[str] = [item.to_json() for item in batch.data]
+    for js in data:
+        print(js)
