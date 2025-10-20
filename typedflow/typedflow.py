@@ -24,6 +24,7 @@ class BatchIsEmpty(Exception):
 
 
 @dataclass
+@dataclass
 class Batch(Generic[T]):
     batch_id: int
     data: List[T]
