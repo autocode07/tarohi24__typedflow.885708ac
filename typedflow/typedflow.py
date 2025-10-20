@@ -79,6 +79,7 @@ class Dumper(Generic[T]):
     func: Callable[Batch[T], None]  # dumping function
 
     def dump(self, batch: Batch[T]) -> None:
+        """TODO: Implement this function"""
         self.func(batch)
 
 
