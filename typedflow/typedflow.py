@@ -108,9 +108,3 @@ class Pipeline:
 
         if validate:
             self.validate()
-        for batch in self.loader.load():
-            try:
-                product: Batch = _run(batch, self.pipeline)
-            except BatchIsEmpty:
-                continue
-            self.dumper.dump(product)
