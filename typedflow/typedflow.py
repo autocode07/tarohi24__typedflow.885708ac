@@ -97,6 +97,12 @@ class Pipeline:
 
     def run(self,
             validate: bool = True) -> None:
+        for batch in self.loader.load():
+            try:
+                product: Batch = _run(batch, self.pipeline)
+            except BatchIsEmpty:
+                continue
+            self.dumper.dump(product)
 
         def _run(batch: Batch, tasks: List[Task]) -> Batch:
             if len(tasks) == 0:
@@ -108,9 +114,3 @@ class Pipeline:
 
         if validate:
             self.validate()
-        for batch in self.loader.load():
-            try:
-                product: Batch = _run(batch, self.pipeline)
-            except BatchIsEmpty:
-                continue
-            self.dumper.dump(product)
